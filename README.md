@@ -1,48 +1,40 @@
 # Pyramids FC — Website Redesign (Concept)
 
-**🔗 Live demo: [pyramids-fc-redesign.vercel.app](https://pyramids-fc-redesign.vercel.app)**
+**Live demo: [pyramids-fc-redesign.vercel.app](https://pyramids-fc-redesign.vercel.app)**
 
-A ground-up redesign of the Pyramids FC website, built with **React + Vite + TypeScript**.
-The brief: make the digital home feel like what the club has become — **Champions of Africa** — and cut everything that doesn't serve fans.
+A redesign of the Pyramids FC website, built with **React, Vite and TypeScript**, in English and Arabic.
 
-> ⚠️ Unofficial concept made for a design/development portfolio. Not affiliated with Pyramids FC.
-> The crest belongs to the club. Squad, fixtures and news content is illustrative sample data.
+> Unofficial concept made for a design and development portfolio. Not affiliated with Pyramids FC.
+> The crest belongs to the club. Photos are from Wikimedia Commons under their own licenses (see below).
+> Fixture data is illustrative. Honours, timeline and news are real events, and each news item links to its source.
 
-## Creative direction — "The Ascent"
+## Direction
 
-The crest is three snow‑capped peaks, so the whole site is designed as a **climb to the summit**:
-
-- **Peaks as a visual system** — the crest's three peaks become layered parallax mountain ranges, drawn in on load.
-- **Altitude meter** — page scroll is shown as a climb from `0000M` to `2025M` (the year the club reached the top of Africa).
-- **Kinetic typography** — ultra‑wide variable type (Archivo, `wdth 125`) with masked line reveals, outline/solid contrast.
-- **Brand palette taken from the crest** — navy `#1A365C`, sky `#7CA4D8`, white, with gold reserved for trophies.
-
-## Highlights
-
-| Feature | Notes |
+| | |
 | --- | --- |
-| Preloader | Crest + altitude counter, curtain wipe out (once per session) |
-| Hero | Mouse‑following glow, parallax crest/peaks, staggered headline |
-| Match centre | Next fixture with live flip countdown |
-| Honours | Pinned section where vertical scroll drives a horizontal trophy rail |
-| Squad | Filterable cards with shared layout animation |
-| News | Bento grid |
-| Manifesto | Word‑by‑word scroll‑linked reveal |
-| Club page | "Ascent" timeline with a scroll‑filled spine |
-| Bilingual | Full **English / Arabic** with real RTL layout (Cairo font for Arabic) |
-| Polish | Lenis smooth scroll, custom cursor, film grain, page transitions, `prefers-reduced-motion` support, mobile drawer |
+| Product | The club's home online: the next match, the honours, the squad and club news |
+| Character | Proud, direct, matchday |
+| World | A night match in Cairo: navy sky, white floodlights, sky-blue shirts |
+| Moments | A real photo of the 30 June Stadium behind the hero, and real player photos |
+| Signature | The three peaks from the crest, used only on the active nav item and section titles |
 
-## Content strategy
+The interface stays quiet: an ink-navy neutral ramp, one accent (the crest's sky blue), hairline borders, and no glows, gradients or decorative motion. The color comes from the photos.
 
-What was kept and promoted: next match & tickets, honours, squad, news, club story.
-What was cut: clutter, duplicated menus and low‑value blocks. Every section answers a fan question:
-*When do we play? What have we won? Who plays for us? What's new? Who are we?*
+## What's on the site
+
+- **Home**: stadium hero with the next match and a live countdown, honours, first team, latest news, club story and email alerts
+- **Team**: player cards with position and nationality, filterable by position
+- **Matches**: next match plus upcoming fixtures and results
+- **News**: three real 2025 reports, linked to CAF
+- **Club**: story, key facts, timeline 2008–2025 and honours
+- **Bilingual**: full English and Arabic with a mirrored right-to-left layout, IBM Plex Sans Arabic, isolated numbers and one digit system
+- **Responsive**: tested at 390, 768 and 1440 px with no horizontal overflow
 
 ## Stack
 
-React 18 · TypeScript · Vite 6 · Framer Motion · Lenis · React Router (hash routing for static hosting) · Fontsource (self‑hosted fonts)
+React 18 · TypeScript · Vite 6 · React Router (hash routing for static hosting) · lucide-react · Fontsource (Archivo, IBM Plex Sans Arabic, JetBrains Mono)
 
-All content lives in `src/data/club.ts` and `src/i18n/dict.ts`, ready to be swapped for a CMS/API.
+Content lives in `src/data/club.ts` and `src/i18n/dict.ts`, ready to swap for a CMS or API.
 
 ## Run locally
 
@@ -53,18 +45,12 @@ npm run dev
 
 ## Deploy
 
-Deployed on **Vercel** (auto-deploys on every push to `main`). A GitHub Pages workflow is also included as an alternative.
+Deployed on **Vercel**, which redeploys on every push to `main`. A GitHub Pages workflow is also included as an alternative.
 
-Push to `main` — the included GitHub Actions workflow builds and publishes to **GitHub Pages**
-(enable *Settings → Pages → Source: GitHub Actions* once).
+## Photo credits
 
-## Structure
+All photos come from Wikimedia Commons. Player photos are cropped. The full list with links is in [`public/photos/CREDITS.md`](public/photos/CREDITS.md) and in the site footer.
 
-```
-src/
-  components/   Peaks, Honours, MatchCard, Countdown, PlayerCard, NewsBento, Ascent, Manifesto, Nav, Footer…
-  pages/        Home, Team, Matches, News, Club, NotFound
-  data/         club.ts — honours, timeline, squad, fixtures, news
-  i18n/         EN/AR dictionary + provider (sets lang/dir)
-  styles/       global.css — design tokens & components
-```
+## Design process
+
+The visual pass followed [unslop](https://heydamir.design/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.

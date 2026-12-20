@@ -1,12 +1,14 @@
-import { SplitLines } from './Reveal'
 import type { ReactNode } from 'react'
+import Peak from './Peak'
 
-export default function SectionHead({ idx, title, sub, aside }: { idx: string; title: ReactNode; sub?: string; aside?: ReactNode }) {
+export default function SectionHead({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
   return (
-    <div className="shead">
-      <span className="mono idx">({idx})</span>
-      <SplitLines className="display" lines={[title]} />
-      {aside ?? (sub && <p>{sub}</p>)}
+    <div className="head">
+      <div>
+        <h2><Peak />{title}</h2>
+        {sub && <p>{sub}</p>}
+      </div>
+      {action}
     </div>
   )
 }

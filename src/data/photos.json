@@ -1,0 +1,44 @@
+[
+  {
+    "key": "stadium",
+    "label": "30 June Stadium",
+    "author": "Crosskimo at English Wikipedia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:30_June_Stadium_Cairo.jpg"
+  },
+  {
+    "key": "shenawy",
+    "label": "Ahmed El Shenawy",
+    "author": "Saiflee100",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ahmed_El-Shenawy_.JPG"
+  },
+  {
+    "key": "chibi",
+    "label": "Mohamed Chibi",
+    "author": "mustapha ennaimi from casablanca, maroc",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Chibi_cropped.jpg"
+  },
+  {
+    "key": "toure",
+    "label": "Blati Touré",
+    "author": "Happiraphael",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Blati_Toure_Burkina_Faso_%28cropped%29.jpg"
+  },
+  {
+    "key": "lasheen",
+    "label": "Mohanad Lasheen",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Mohanad_Lasheen_Argentina_v_Egypt_7_July_2026-141.jpg"
+  },
+  {
+    "key": "adel",
+    "label": "Ibrahim Adel",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ibrahim_Adel_Argentina_v_Egypt_7_July_2026-003.jpg"
+  }
+]

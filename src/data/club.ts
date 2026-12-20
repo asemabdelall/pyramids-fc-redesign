@@ -1,59 +1,81 @@
-// All content lives here so it can be swapped for live CMS / API data.
-// Squad, fixtures and news are ILLUSTRATIVE sample data for this concept.
+// All content lives here so it can be swapped for a CMS or API later.
+// Honours, timeline and news are real events. Fixtures are illustrative sample data.
 
 export type Bi = { en: string; ar: string }
 
-export const honours: { year: string; title: Bi; tier: 'continental' | 'global' | 'domestic' | 'final' }[] = [
-  { year: '2025', title: { en: 'FIFA African–Asian–Pacific Cup', ar: 'كأس أفريقيا وآسيا والمحيط الهادئ (فيفا)' }, tier: 'global' },
-  { year: '2025', title: { en: 'CAF Super Cup', ar: 'كأس السوبر الأفريقي' }, tier: 'continental' },
-  { year: '2025', title: { en: 'CAF Champions League', ar: 'دوري أبطال أفريقيا' }, tier: 'continental' },
-  { year: '2024', title: { en: 'Egypt Cup', ar: 'كأس مصر' }, tier: 'domestic' },
-  { year: '2020', title: { en: 'CAF Confederation Cup — Finalist', ar: 'وصيف كأس الكونفدرالية' }, tier: 'final' },
+export const honours: { year: string; title: Bi; detail: Bi; win: boolean }[] = [
+  {
+    year: '2025',
+    title: { en: 'CAF Champions League', ar: 'دوري أبطال أفريقيا' },
+    detail: { en: '3–2 on aggregate against Mamelodi Sundowns', ar: '\u20663–2\u2069 في مجموع المباراتين أمام صن داونز' },
+    win: true,
+  },
+  {
+    year: '2025',
+    title: { en: 'CAF Super Cup', ar: 'كأس السوبر الأفريقي' },
+    detail: { en: '1–0 against RS Berkane in Cairo', ar: '\u20661–0\u2069 أمام نهضة بركان في القاهرة' },
+    win: true,
+  },
+  {
+    year: '2025',
+    title: { en: 'FIFA African–Asian–Pacific Cup', ar: 'كأس أفريقيا وآسيا والمحيط الهادئ' },
+    detail: { en: 'First FIFA title, part of the Intercontinental Cup', ar: 'أول لقب تحت مظلة فيفا ضمن كأس القارات للأندية' },
+    win: true,
+  },
+  {
+    year: '2024',
+    title: { en: 'Egypt Cup', ar: 'كأس مصر' },
+    detail: { en: 'First major domestic trophy', ar: 'أول بطولة محلية كبرى' },
+    win: true,
+  },
+  {
+    year: '2020',
+    title: { en: 'CAF Confederation Cup', ar: 'كأس الكونفدرالية الأفريقية' },
+    detail: { en: 'Runners-up, the club’s first continental final', ar: 'الوصافة في أول نهائي قاري للنادي' },
+    win: false,
+  },
 ]
 
 export const timeline: { year: string; title: Bi; body: Bi }[] = [
   {
     year: '2008',
     title: { en: 'Founded in Asyut', ar: 'التأسيس في أسيوط' },
-    body: { en: 'The club is born as Al Assiouty Sport, rising through the Egyptian divisions.', ar: 'تأسس النادي باسم الأسيوطي سبورت وبدأ الصعود عبر درجات الكرة المصرية.' },
+    body: { en: 'The club starts as Al Assiouty Sport and climbs through the Egyptian divisions.', ar: 'بدأ النادي باسم الأسيوطي سبورت وصعد عبر درجات الكرة المصرية.' },
   },
   {
     year: '2018',
     title: { en: 'Pyramids FC', ar: 'بيراميدز' },
-    body: { en: 'A new name, a new home in Cairo and a new ambition: to compete for everything.', ar: 'اسم جديد، وبيت جديد في القاهرة، وطموح واحد: المنافسة على كل شيء.' },
+    body: { en: 'A new name and a move to Cairo.', ar: 'اسم جديد وانتقال إلى القاهرة.' },
   },
   {
     year: '2020',
     title: { en: 'First continental final', ar: 'أول نهائي قاري' },
-    body: { en: 'Pyramids reach the CAF Confederation Cup final — Africa takes notice.', ar: 'الوصول لنهائي الكونفدرالية الأفريقية — وأفريقيا كلها انتبهت.' },
+    body: { en: 'Runners-up in the CAF Confederation Cup.', ar: 'وصيف كأس الكونفدرالية الأفريقية.' },
   },
   {
     year: '2024',
     title: { en: 'Egypt Cup winners', ar: 'أبطال كأس مصر' },
-    body: { en: 'The first major domestic trophy arrives.', ar: 'أول بطولة محلية كبرى تدخل الخزينة.' },
+    body: { en: 'The first major domestic trophy.', ar: 'أول بطولة محلية كبرى.' },
   },
   {
     year: '2025',
-    title: { en: 'Kings of Africa', ar: 'ملوك أفريقيا' },
-    body: { en: 'Champions League (3–2 agg. vs Mamelodi Sundowns), CAF Super Cup (1–0 vs RS Berkane) and a first FIFA title.', ar: 'دوري الأبطال (3–2 مجموع مباراتين أمام صن داونز)، السوبر الأفريقي (1–0 أمام بركان) وأول لقب تحت مظلة فيفا.' },
+    title: { en: 'Champions of Africa', ar: 'أبطال أفريقيا' },
+    body: {
+      en: 'CAF Champions League, CAF Super Cup and a first FIFA title, under head coach Krunoslav Jurčić.',
+      ar: 'دوري أبطال أفريقيا وكأس السوبر الأفريقي وأول لقب تحت مظلة فيفا، مع المدير الفني كرونوسلاف يورتشيتش.',
+    },
   },
 ]
 
 export type Position = 'GK' | 'DF' | 'MF' | 'FW'
-export const squad: { name: Bi; pos: Position; nat: string; flag: string }[] = [
-  { name: { en: 'Ahmed El Shenawy', ar: 'أحمد الشناوي' }, pos: 'GK', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Mahmoud Gad', ar: 'محمود جاد' }, pos: 'GK', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Mohamed Chibi', ar: 'محمد الشيبي' }, pos: 'DF', nat: 'MAR', flag: '🇲🇦' },
-  { name: { en: 'Ahmed Samy', ar: 'أحمد سامي' }, pos: 'DF', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Osama Galal', ar: 'أسامة جلال' }, pos: 'DF', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Mohamed Hamdy', ar: 'محمد حمدي' }, pos: 'DF', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Blati Touré', ar: 'بلاتي توريه' }, pos: 'MF', nat: 'BFA', flag: '🇧🇫' },
-  { name: { en: 'Walid El Karti', ar: 'وليد الكرتي' }, pos: 'MF', nat: 'MAR', flag: '🇲🇦' },
-  { name: { en: 'Mohanad Lasheen', ar: 'مهند لاشين' }, pos: 'MF', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Ramadan Sobhi', ar: 'رمضان صبحي' }, pos: 'MF', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Fiston Mayele', ar: 'فيستون مايلي' }, pos: 'FW', nat: 'COD', flag: '🇨🇩' },
-  { name: { en: 'Mostafa Fathi', ar: 'مصطفى فتحي' }, pos: 'FW', nat: 'EGY', flag: '🇪🇬' },
-  { name: { en: 'Ibrahim Adel', ar: 'إبراهيم عادل' }, pos: 'FW', nat: 'EGY', flag: '🇪🇬' },
+
+/** Only players with a licensed photo are listed (see public/photos/CREDITS.md). */
+export const squad: { name: Bi; pos: Position; nat: Bi; photo: string }[] = [
+  { name: { en: 'Ahmed El Shenawy', ar: 'أحمد الشناوي' }, pos: 'GK', nat: { en: 'Egypt', ar: 'مصر' }, photo: 'shenawy' },
+  { name: { en: 'Mohamed Chibi', ar: 'محمد الشيبي' }, pos: 'DF', nat: { en: 'Morocco', ar: 'المغرب' }, photo: 'chibi' },
+  { name: { en: 'Blati Touré', ar: 'بلاتي توريه' }, pos: 'MF', nat: { en: 'Burkina Faso', ar: 'بوركينا فاسو' }, photo: 'toure' },
+  { name: { en: 'Mohanad Lasheen', ar: 'مهند لاشين' }, pos: 'MF', nat: { en: 'Egypt', ar: 'مصر' }, photo: 'lasheen' },
+  { name: { en: 'Ibrahim Adel', ar: 'إبراهيم عادل' }, pos: 'FW', nat: { en: 'Egypt', ar: 'مصر' }, photo: 'adel' },
 ]
 
 export const fixtures: { comp: Bi; home: boolean; opp: Bi; date: string; venue: Bi; result?: string }[] = [
@@ -65,16 +87,24 @@ export const fixtures: { comp: Bi; home: boolean; opp: Bi; date: string; venue: 
   { comp: { en: 'Egyptian Premier League', ar: 'الدوري المصري' }, home: true, opp: { en: 'Smouha', ar: 'سموحة' }, date: '2026-11-29T17:00:00+02:00', venue: { en: '30 June Stadium, Cairo', ar: 'استاد 30 يونيو، القاهرة' }, result: '1–1' },
 ]
 
-export const news: { tag: Bi; title: Bi; date: string; tone: 'sky' | 'gold' | 'navy' }[] = [
-  { tag: { en: 'History', ar: 'تاريخ' }, title: { en: 'Kings of Africa: inside the night Cairo crowned a new champion', ar: 'ملوك أفريقيا: من داخل الليلة التي توّجت فيها القاهرة بطلاً جديداً' }, date: '2025-06-01', tone: 'gold' },
-  { tag: { en: 'Super Cup', ar: 'السوبر' }, title: { en: 'Late winner seals a first CAF Super Cup against RS Berkane', ar: 'هدف قاتل يحسم أول سوبر أفريقي أمام نهضة بركان' }, date: '2025-10-18', tone: 'sky' },
-  { tag: { en: 'Interview', ar: 'حوار' }, title: { en: 'Jurčić: “The standard is now the trophy, every season”', ar: 'يورتشيتش: "المعيار الآن هو البطولة، كل موسم"' }, date: '2025-10-20', tone: 'navy' },
-  { tag: { en: 'Academy', ar: 'الأكاديمية' }, title: { en: 'Pathway to the first team: the next generation steps up', ar: 'الطريق للفريق الأول: الجيل القادم يتقدم' }, date: '2026-11-30', tone: 'sky' },
-]
-
-export const stats: { value: number; suffix?: string; label: Bi }[] = [
-  { value: 2008, label: { en: 'Founded', ar: 'سنة التأسيس' } },
-  { value: 3, label: { en: 'Trophies in 2025', ar: 'بطولات في 2025' } },
-  { value: 2, label: { en: 'Continental titles', ar: 'لقب قاري' } },
-  { value: 1, label: { en: 'FIFA title', ar: 'لقب فيفا' } },
+/** Real events only, linked to the published report. */
+export const news: { cat: Bi; title: Bi; date: string; url: string }[] = [
+  {
+    cat: { en: 'CAF Super Cup', ar: 'السوبر الأفريقي' },
+    title: { en: 'Pyramids win a first CAF Super Cup, 1–0 against RS Berkane', ar: 'بيراميدز يتوج بأول سوبر أفريقي بالفوز على نهضة بركان \u20661–0\u2069' },
+    date: '2025-10-18',
+    url: 'https://www.cafonline.com/en/caf-super-cup/news/pyramids-fc-make-history-with-maiden-totalenergies-caf-super-cup-triumph/',
+  },
+  {
+    cat: { en: 'FIFA', ar: 'فيفا' },
+    title: { en: 'Mayele hat-trick brings a first FIFA title', ar: 'هاتريك مايلي يمنح النادي أول لقب تحت مظلة فيفا' },
+    date: '2025',
+    url: 'https://www.cafonline.com/news/mayele-hat-trick-fires-pyramids-to-first-fifa-title-and-a-place-in-december-s-challenger-cup/',
+  },
+  {
+    cat: { en: 'Champions League', ar: 'دوري الأبطال' },
+    title: { en: 'Champions of Africa after a 2–1 win over Mamelodi Sundowns in Cairo', ar: 'أبطال أفريقيا بعد الفوز على صن داونز \u20662–1\u2069 في القاهرة' },
+    date: '2025-06-01',
+    url: 'https://www.cafonline.com/caf-champions-league/news/pyramids-to-face-berkane-in-caf-super-cup-after-historic-champions-league-win/',
+  },
 ]
