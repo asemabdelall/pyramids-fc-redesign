@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18n'
+import { upcoming } from './MatchCard'
 
 export const routes = [
   { to: '/', key: 'navHome' },
@@ -10,8 +12,14 @@ export const routes = [
   { to: '/club', key: 'navClub' },
 ] as const
 
+const social = [
+  ['Facebook', 'https://www.facebook.com/PyramidsFC'],
+  ['Instagram', 'https://www.instagram.com/pyramidsfc/'],
+  ['X', 'https://x.com/PyramidsFC'],
+] as const
+
 export default function Nav() {
-  const { t, lang, setLang } = useI18n()
+  const { t, b, lang, setLang, locale } = useI18n()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
@@ -21,7 +29,16 @@ export default function Nav() {
   }, [pathname])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
+
+  const next = upcoming()[0]
+  const nextDate = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(next.date))
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
     on()
@@ -52,24 +69,49 @@ export default function Nav() {
         <div className="nav-end">
           {langBtn}
           <Link to="/matches" className="btn btn-sky btn-sm hide-sm">{t('tickets')}</Link>
-          <button className={`burger ${open ? 'x' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? t('close') : t('menu')}>
+          <button className={`burger ${open ? 'x' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('close') : t('menu')}>
             <i /><i />
           </button>
         </div>
       </div>
     </header>
       {open && (
-        <nav className="sheet" aria-label="Mobile">
-          <div className="container">
-            {routes.map((r, i) => (
-              <NavLink key={r.to} to={r.to} end style={{ animationDelay: `${60 + i * 50}ms` }}>
-                <small>0{i + 1}</small>
-                <span className="display">{t(r.key)}</span>
-              </NavLink>
-            ))}
-            <Link to="/matches" className="btn btn-sky" style={{ animationDelay: '340ms' }}>{t('tickets')}</Link>
+        <div className="sheet" id="mobile-menu">
+          <img className="sheet-crest" src="./crest.png" alt="" aria-hidden />
+          <div className="container sheet-inner">
+            <nav aria-label="Mobile" className="sheet-links">
+              {routes.map((r, i) => (
+                <NavLink key={r.to} to={r.to} end className="sheet-link" style={{ animationDelay: `${80 + i * 55}ms` }}>
+                  <small>0{i + 1}</small>
+                  <span className="lbl">{t(r.key)}</span>
+                  <ArrowRight className="flip" />
+                </NavLink>
+              ))}
+            </nav>
+
+            <Link to="/matches" className="sheet-match" style={{ animationDelay: '380ms' }}>
+              <span className="sm-crest"><img src="./crest.png" alt="" width={36} height={36} /></span>
+              <span className="sm-txt">
+                <small>{t('nextMatch')} · {b(next.comp)}</small>
+                <b>{lang === 'en' ? 'Pyramids' : 'بيراميدز'} {t('vs')} {b(next.opp)}</b>
+                <span>{nextDate}</span>
+              </span>
+              <ArrowRight className="flip" />
+            </Link>
+
+            <div className="sheet-foot" style={{ animationDelay: '440ms' }}>
+              <Link to="/matches" className="btn btn-sky">{t('tickets')}</Link>
+              <div className="sheet-row">
+                <span>{t('follow')}</span>
+                <div className="sheet-social">
+                  {social.map(([n, u]) => (
+                    <a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-        </nav>
+        </div>
       )}
     </>
   )
