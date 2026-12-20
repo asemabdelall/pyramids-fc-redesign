@@ -582,11 +582,13 @@ html[lang='ar'] .brand {
   justify-content: flex-end;
   isolation: isolate;
   overflow: hidden;
+  /* clip-path (unlike overflow) also clips fixed children: the photo stays put while the page scrolls over it */
+  clip-path: inset(0);
   background: var(--ink);
 }
 
 .hero-media {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -3;
   overflow: hidden;
@@ -1725,11 +1727,12 @@ html[lang='ar'] .signup h2 {
 }
 
 .page-head.has-img {
+  clip-path: inset(0);
   padding-bottom: clamp(104px, 12vw, 160px);
 }
 
 .ph-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -2;
   width: 100%;
