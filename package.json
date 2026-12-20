@@ -9,10 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/alexandria": "^5.3.1",
     "@fontsource-variable/archivo": "^5.2.5",
-    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/tajawal": "^5.3.1",
     "lucide-react": "^1.94.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

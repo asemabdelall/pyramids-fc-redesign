@@ -29,8 +29,8 @@
 }
 
 html[lang='ar'] {
-  --display: 'Alexandria Variable', 'IBM Plex Sans Arabic', sans-serif;
-  --body: 'IBM Plex Sans Arabic', 'Alexandria Variable', sans-serif;
+  --display: 'Tajawal', sans-serif;
+  --body: 'Tajawal', sans-serif;
 }
 
 *,
@@ -2347,4 +2347,9 @@ html[lang='ar'] .wordmark {
   .sheet-match {
     display: none;
   }
+}
+
+/* Tajawal sets smaller than Archivo at the same size */
+html[lang='ar'] body {
+  font-size: 18px;
 }
