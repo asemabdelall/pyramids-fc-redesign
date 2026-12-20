@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18n'
 import { upcoming } from './MatchCard'
+import Peak from './Peak'
 
 export const routes = [
   { to: '/', key: 'navHome' },
@@ -46,6 +47,24 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
+  // Sliding indicator: sits under the active link, follows the pointer, returns on leave
+  const linksRef = useRef<HTMLElement>(null)
+  const [bar, setBar] = useState({ x: 0, w: 0, on: false })
+  const place = useCallback((el: Element | null | undefined) => {
+    const a = el as HTMLElement | null
+    if (!a) return setBar((v) => ({ ...v, on: false }))
+    setBar({ x: a.offsetLeft, w: a.offsetWidth, on: true })
+  }, [])
+  const toActive = useCallback(() => place(linksRef.current?.querySelector('a.active')), [place])
+  useLayoutEffect(() => {
+    toActive()
+  }, [pathname, lang, toActive])
+  useEffect(() => {
+    window.addEventListener('resize', toActive)
+    document.fonts?.ready.then(toActive)
+    return () => window.removeEventListener('resize', toActive)
+  }, [toActive])
+
   const name = lang === 'en' ? 'Pyramids FC' : 'بيراميدز'
   const langBtn = (
     <button className="lang" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} lang={lang === 'en' ? 'ar' : 'en'}>
@@ -61,10 +80,15 @@ export default function Nav() {
           <img src="./crest.png" alt="" width={40} height={40} />
           <span>{name}</span>
         </Link>
-        <nav aria-label="Primary" className="links">
+        <nav aria-label="Primary" className="links" ref={linksRef} onMouseLeave={toActive}>
           {routes.map((r) => (
-            <NavLink key={r.to} to={r.to} end>{t(r.key)}</NavLink>
+            <NavLink key={r.to} to={r.to} end onMouseEnter={(e) => place(e.currentTarget)} onFocus={(e) => place(e.currentTarget)} onBlur={toActive}>
+              {t(r.key)}
+            </NavLink>
           ))}
+          <span className={`links-bar ${bar.on ? 'on' : ''}`} style={{ transform: `translateX(${bar.x}px)`, width: bar.w }} aria-hidden>
+            <Peak />
+          </span>
         </nav>
         <div className="nav-end">
           {langBtn}

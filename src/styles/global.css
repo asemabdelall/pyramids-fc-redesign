@@ -426,32 +426,71 @@ html[lang='ar'] .brand {
 }
 
 .links {
+  position: relative;
   display: flex;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(12, 24, 40, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+  height: var(--nav-h);
 }
 
 .links a {
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 14px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-stretch: 88%;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--text-2);
-  transition: color 0.3s, background 0.3s;
+  transition: color 0.3s var(--ease);
 }
 
-.links a:hover {
+html[lang='ar'] .links a {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.links a:hover,
+.links a:focus-visible,
+.links a.active {
   color: var(--text);
 }
 
-.links a.active {
-  background: var(--text);
-  color: var(--ink);
+.links a:focus-visible {
+  outline-offset: -18px;
+}
+
+/* the indicator: a hairline in sky with the crest's peaks riding on it */
+.links-bar {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--sky) 20%, var(--sky) 80%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
+}
+
+.links-bar.on {
+  opacity: 1;
+}
+
+.links-bar .peak {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 14px;
+  height: 8px;
+  transform: translateX(-50%);
 }
 
 .nav-end {
