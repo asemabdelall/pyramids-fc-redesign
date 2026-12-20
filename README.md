@@ -1,5 +1,7 @@
 # Pyramids FC — Website Redesign (Concept)
 
+**🔗 Live demo: [pyramids-fc-redesign.vercel.app](https://pyramids-fc-redesign.vercel.app)**
+
 A ground-up redesign of the Pyramids FC website, built with **React + Vite + TypeScript**.
 The brief: make the digital home feel like what the club has become — **Champions of Africa** — and cut everything that doesn't serve fans.
 
@@ -50,6 +52,8 @@ npm run dev
 ```
 
 ## Deploy
+
+Deployed on **Vercel** (auto-deploys on every push to `main`). A GitHub Pages workflow is also included as an alternative.
 
 Push to `main` — the included GitHub Actions workflow builds and publishes to **GitHub Pages**
 (enable *Settings → Pages → Source: GitHub Actions* once).
