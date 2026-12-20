@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
     "@fontsource-variable/archivo": "^5.2.5",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.2.5",

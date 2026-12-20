@@ -6,8 +6,8 @@ export default function News() {
   const { t } = useI18n()
   return (
     <>
-      <PageHead title={t('navNews')} sub={t('pageNewsSub')} />
-      <section className="container"><NewsList /></section>
+      <PageHead idx="04" title={t('navNews')} sub={t('pageNewsSub')} />
+      <section className="container page-body"><NewsList /></section>
     </>
   )
 }

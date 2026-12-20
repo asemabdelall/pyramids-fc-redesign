@@ -6,8 +6,8 @@ export default function Team() {
   const { t } = useI18n()
   return (
     <>
-      <PageHead title={t('squadTitle')} sub={t('pageTeamSub')} />
-      <section className="container"><Squad /></section>
+      <PageHead idx="02" title={t('squadTitle')} sub={t('pageTeamSub')} />
+      <section className="container page-body"><Squad /></section>
     </>
   )
 }

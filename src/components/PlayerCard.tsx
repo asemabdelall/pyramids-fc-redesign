@@ -8,15 +8,11 @@ export default function PlayerCard({ p }: { p: P }) {
   const { b, t } = useI18n()
   return (
     <article className="player">
-      <div className="ph">
-        <img src={`./photos/${p.photo}.jpg`} alt={b(p.name)} loading="lazy" width={480} height={600} />
-      </div>
+      <img className="duo" src={`./photos/${p.photo}.jpg`} alt={b(p.name)} loading="lazy" width={480} height={600} />
+      <span className="pos display" aria-hidden>{p.pos}</span>
       <div className="info">
-        <h3 className="name">{b(p.name)}</h3>
-        <div className="meta">
-          <span>{t(`${p.pos}1` as Key)}</span>
-          <span>{b(p.nat)}</span>
-        </div>
+        <span className="role">{t(`${p.pos}1` as Key)} · {b(p.nat)}</span>
+        <h3 className="display">{b(p.name)}</h3>
       </div>
     </article>
   )

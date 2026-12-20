@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
-import Peak from './Peak'
+import Reveal from './Reveal'
 
-export default function SectionHead({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
+export default function SectionHead({ idx, title, sub, action }: { idx?: string; title: string; sub?: string; action?: ReactNode }) {
   return (
-    <div className="head">
+    <Reveal className="head">
       <div>
-        <h2><Peak />{title}</h2>
+        {idx && <span className="eyebrow">({idx})</span>}
+        <h2 className="display">{title}</h2>
         {sub && <p>{sub}</p>}
       </div>
       {action}
-    </div>
+    </Reveal>
   )
 }

@@ -1,33 +1,31 @@
-import { Trophy, Medal } from 'lucide-react'
 import { honours } from '../data/club'
 import { useI18n } from '../i18n/I18n'
+import CountUp from './CountUp'
+import Reveal from './Reveal'
 
 export default function HonoursBlock() {
   const { t, b } = useI18n()
-  const count2025 = honours.filter((h) => h.year === '2025' && h.win).length
+  const major = honours.filter((h) => h.win).length
   return (
-    <div className="honours">
-      <div className="honours-lead">
-        <img className="crest" src="./crest.png" alt="" />
-        <span className="sec" style={{ color: '#c9d6ea' }}>2025</span>
-        <div>
-          <div className="big">{count2025}</div>
-          <h3>{t('in2025')}</h3>
-          <p>{t('in2025Sub')}</p>
-        </div>
-      </div>
-      <ul className="trophy-list">
-        {honours.map((h) => (
-          <li key={h.title.en} className={h.win ? 'win' : ''}>
-            <span className="yr">{h.year}</span>
-            <span className="t">
-              {b(h.title)}
-              <small>{b(h.detail)}</small>
-            </span>
-            {h.win ? <Trophy aria-label="Winner" /> : <Medal aria-label="Runner-up" />}
-          </li>
+    <div className="cabinet">
+      <Reveal className="cabinet-lead">
+        <img className="cabinet-crest" src="./crest.png" alt="" width={240} height={240} />
+        <div className="big display"><CountUp to={major} pad={2} /></div>
+        <h3>{t('statMajor')}</h3>
+        <p>{t('in2025Sub')}</p>
+      </Reveal>
+      <ol className="trophies">
+        {honours.map((h, i) => (
+          <Reveal as="li" key={h.title.en} delay={i * 70} className={`trophy ${h.win ? 'win' : 'ru'}`}>
+            <span className="yr display">{h.year}</span>
+            <div className="tt">
+              <h4>{b(h.title)}</h4>
+              <p>{b(h.detail)}</p>
+            </div>
+            <span className="status">{h.win ? t('winner') : t('runnerUp')}</span>
+          </Reveal>
         ))}
-      </ul>
+      </ol>
     </div>
   )
 }
